@@ -22,6 +22,8 @@ TARGET_OTA_ASSERT_DEVICE := v480,e8,e8wifi
 
 # Kernel
 TARGET_KERNEL_CONFIG := lineageos_e8wifi_defconfig
+# Deadboot §11 Track 1: keep Iris/WCNSS APPS vote (no modem XO on wifi).
+BOARD_KERNEL_CMDLINE += wcnsscore.do_not_cancel_vote=1
 
 # inherit from the proprietary version
 -include vendor/lge/v480/BoardConfigVendor.mk
